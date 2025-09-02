@@ -700,8 +700,23 @@ async def fndocker(request: Request):
             return JSONResponse({"result": 200})
 
         if req_data["method"] == "stop":
+
+            print(f' <>  <>  <>  <>  <>  trying to stop ....  ')
+            logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] <>  <>  <>  <>  <>  trying to stop ....  ')
+
+            print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] req_data["model"]: {req_data["model"]}')
+            logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] req_data["model"]: {req_data["model"]}')
+
             req_container = client.containers.get(req_data["model"])
+            print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] req_container: {req_container}')
+            logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] req_container: {req_container}')
+
             req_container.stop()
+            
+            print(f' <>  <>  <>  <>  stopped! ....  ')
+            logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [stop] <>  <>  <>  <>  <>  stopped! ....  ')
+
+
             return JSONResponse({"result": 200})
 
         if req_data["method"] == "start":

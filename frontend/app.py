@@ -975,9 +975,21 @@ def audio_transcribe(audio_model,audio_path,audio_device,audio_compute_type):
 
 
 def image_generate(image_model,image_prompt,image_device,image_compute_type):  
+    
     try:
         print(f'[image_generate] starting ...')
         logging.info(f'[image_generate] starting ...')
+        global BACKEND_URL
+        vllm_stop_response = requests.post(BACKEND_URL, json={
+            "method":"stop",
+            "model":"container_vllm_xoo"
+        }, timeout=60)
+
+
+        print(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
+        logging.info(f'[image_generate] vllm_stop_response: {vllm_stop_response} ...')
+
+
       
         IMAGE_URL = f'http://container_image:{os.getenv("IMAGE_PORT")}/generate'
 
