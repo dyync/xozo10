@@ -1048,7 +1048,7 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
 
 
 
-def video_generate(video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength):  
+def video_generate(video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps):  
     try:
         print(f'[video_generate] starting ...')
         logging.info(f'[video_generate] starting ...')
@@ -2251,7 +2251,7 @@ def create_app():
                         with gr.Row() as row_video_output:
                             video_path = gr.Textbox(visible=True)
                         with gr.Row() as row_video_generate:
-                            video_generate_btn = gr.Button("Image generate")
+                            video_generate_btn = gr.Button("Video generate")
                                     
             with gr.TabItem("Interface", id=4):
                 with gr.Row(visible=True) as row_interface:
@@ -2305,7 +2305,7 @@ def create_app():
        
         video_generate_btn.click(
             video_generate,
-            [video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength],
+            [video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
             video_output
         )
 
