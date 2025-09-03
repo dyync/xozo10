@@ -33,7 +33,7 @@ async def update_timer():
     return f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} bla"
 
 BACKEND_URL = f'http://container_backend:{os.getenv("BACKEND_PORT")}/docker'
-IMAGE_DEFAULT = f'/usr/src/app/image/sp5rk.png'
+IMAGE_DEFAULT = f'/usr/src/app/image/dragon.png'
 VIDEO_DEFAULT = f'/usr/src/app/video/napoli.mp4'
 REQUEST_TIMEOUT = 300
 
@@ -2229,7 +2229,7 @@ def create_app():
                             
                             video_prompt = gr.Textbox(placeholder=f'Two dragons fighting in space', value=f'Two dragons fighting in space', label="Video prompt", show_label=True, visible=True, lines=3)
 
-                            video_image = gr.Textbox(placeholder=f'sp5rk.png', value=f'sp5rk.png', label="Video promImaget", show_label=True, visible=True)
+                            video_image = gr.Textbox(placeholder=f'dragon.png', value=f'dragon.png', label="Video promImaget", show_label=True, visible=True)
 
                             video_model=gr.Dropdown(defaults_frontend['video_models'], label="Model ID", info="Select a Video model")
 
