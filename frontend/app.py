@@ -2324,7 +2324,7 @@ def create_app():
         video_generate_btn.click(
             video_generate,
             [video_prompt,video_image,video_model,video_device,video_compute_type,video_variant,video_decode_chunk_size,video_motion_bucket_id,video_noise_aug_strength,video_fps],
-            video_output
+            video_path
         )
 
         # aaaa
