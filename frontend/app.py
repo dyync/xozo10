@@ -1085,19 +1085,37 @@ def video_generate(video_prompt,video_image,video_model,video_device,video_compu
                 print(f'[video_generate] >> status: "ok" ... starting to generate video .... ')
                 logging.info(f'[video_generate] >> status: "ok" ... starting to generate video .... ')
       
+                # response = requests.post(VIDEO_URL, json={
+                #     "method": "generate_video",
+                #     "video_prompt": video_prompt,
+                #     "video_image": video_image,
+                #     "video_model": video_model,
+                #     "video_device": video_device,
+                #     "video_compute_type": video_compute_type,
+                #     "video_variant": video_variant,
+                #     "video_decode_chunk_size": video_decode_chunk_size,
+                #     "video_motion_bucket_id": video_motion_bucket_id,
+                #     "video_noise_aug_strength": video_noise_aug_strength,
+                #     "video_fps": video_fps
+                # })      
+
                 response = requests.post(VIDEO_URL, json={
                     "method": "generate_video",
-                    "video_prompt": video_prompt,
-                    "video_image": video_image,
-                    "video_model": video_model,
-                    "video_device": video_device,
-                    "video_compute_type": video_compute_type,
-                    "video_variant": video_variant,
-                    "video_decode_chunk_size": video_decode_chunk_size,
-                    "video_motion_bucket_id": video_motion_bucket_id,
-                    "video_noise_aug_strength": video_noise_aug_strength,
-                    "video_fps": video_fps
+                    "model_id": "stabilityai/stable-video-diffusion-img2vid-xt",
+                    "input_image_path": "dragon.png",  # Path to your input image
+                    "device": "cuda",  # or "cpu"
+                    "torch_dtype": "torch.float16",  # or "torch.float32"
+                    "variant": "fp16",
+                    "decode_chunk_size": 8,  # Reduce for lower VRAM usage
+                    "motion_bucket_id": 180,  # Higher = more motion
+                    "noise_aug_strength": 0.1,
+                    "output_path": "dragon.mp4",  # Optional
+                    "fps": 10  # Optional, frames per second
                 })
+
+
+
+
 
                 print(f'[video_generate] >> got response #22222 == 200 ... building json ... {response}')
                 logging.info(f'[video_generate] >> got response #22222 == 200 ... building json ... {response}')
